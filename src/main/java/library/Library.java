@@ -99,4 +99,19 @@ public class Library {
         }
         throw new IllegalStateException("Copy is not on loan: " + inventoryNumber);
     }
+
+    /** Books whose title contains the keyword, ignoring case. */
+    public List<Book> searchByTitle(String keyword) {
+        if (keyword == null) {
+            throw new IllegalArgumentException("Keyword is required");
+        }
+        String k = keyword.toLowerCase();
+        List<Book> result = new ArrayList<>();
+        for (Book book : books.values()) {
+            if (book.getTitle().toLowerCase().contains(k)) {
+                result.add(book);
+            }
+        }
+        return result;
+    }
 }
