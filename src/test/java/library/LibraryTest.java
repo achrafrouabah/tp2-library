@@ -108,4 +108,16 @@ class LibraryTest {
         assertTrue(loan.isOpen());
         assertNull(loan.getReturnDate());
     }
+
+    @Test
+    void searchIgnoresCase() {
+        library.addBook(new Book("978-0-00-000002-8", "Clean Code", 2008));
+        assertEquals(1, library.searchByTitle("SOFTWARE").size());
+        assertEquals(1, library.searchByTitle("clean").size());
+    }
+
+    @Test
+    void searchWithoutMatchReturnsAnEmptyList() {
+        assertTrue(library.searchByTitle("zzz").isEmpty());
+    }
 }
